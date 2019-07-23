@@ -5,15 +5,22 @@ C++ 中使用STL中的heap(堆)算法，实现堆得相关操作。
 make_heap: 根据指定的迭代器区间以及一个可选的比较函数，来创建一个heap. O(N)
 （这里必须为迭代器区间，例如:
 vector<int> vec
-make_heap(vec.begin(),vec.end())
+make_heap(vec.begin(),vec.end())//在这个数组中允许有重复元素的出现
 //这样以vector数组的迭代器为参数，就将这个矩阵转换为了堆）
 
 push_heap(vec.begin(),vec.end()): 把指定区间的最后一个元素插入到heap中. O(logN)
+其功能主要是：当在一个vector中push_back一个元素后，将新的数组再构建为一个堆
+vec.push_back(122);
+push_heap(vec.begin(),vec.end());
 
 pop_heap(vec.begin(),vec.end()): 弹出heap顶元素, 将其放置于区间末尾. O(logN)
 它的作用是：交换*first和*(last-1)， 然后把[first, last-1)建成一个max heap. 也就是说把堆顶的最大元素交换到区间尾，然后把除了尾部的元素的剩余区间重新调整成堆。
+因此将一个堆得元素删除栈顶元素的操作可以如下：
+pop_heap(vec.begin(),vec.end());
+vec.pop_back();//将数组的最后元素删除（将原栈的栈顶元素删除）
 
-sort_heap：堆排序算法！！通常通过反复调用pop_heap来实现. N*O(logN)
+sort_heap(vec.begin(),vec.end())：堆排序算法！！通常通过反复调用pop_heap来实现. N*O(logN)
+其返回的是将数组元素从小到大进行排序
 
 在C++11中新添加的为：
 is_heap: 判断给定区间是否是一个heap. O(N)
@@ -57,9 +64,3 @@ word_count.count("anna");//如果在这个map中存在则返回1，否则返回0
 
 关于pair和make_pair这两个的具体内容为：
 https://www.cnblogs.com/Nimeux/archive/2010/10/05/1844191.html
-
-
-
-
-
-
